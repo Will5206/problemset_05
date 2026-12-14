@@ -12,6 +12,31 @@ def shortest_shortest_path(graph, source):
       a dict where each key is a vertex and the value is a tuple of
       (shortest path weight, shortest path number of edges). See test case for example.
     """
-    ### TODO
-    pass
+
+
+
+
+
+
+    result = {}
+    frontier = [(0,0, source)]#(path weight,num edges,vertex)
+    
+    while frontier:
+
+        
+        weight,edges,v = heappop(frontier)
+
+        if v in result:
+            continue
+        result[v] =(weight, edges)
+
+
+
+        for nbr,w in graph[v]:
+            
+            if nbr not in result:
+                heappush(frontier, (weight + w, edges + 1, nbr))
+    
+    
+    return result
     
